@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remates · Catálogo</title><style>body{font-family:system-ui,Arial,sans-serif;background:#f7faf8;color:#173b28;padding:32px;text-align:center}.box{max-width:550px;margin:8vh auto;padding:26px;background:white;border:1px solid #dae7dd;border-radius:18px}a{color:#166534}</style></head>
+<body><div class="box"><h1>🔥 Remates</h1><p id="estado">Abriendo catálogo de remates…</p><p><a href="./catalogo.html">Ir al catálogo normal</a></p></div>
+<script>
+(async()=>{
+ const box=document.getElementById('estado');
+ const v=new URL(location.href).searchParams.get('v')||'';
+ if(!v){box.textContent='Falta el identificador del vendedor en el enlace.';return;}
+ try {
+   // Usa la MISMA URL interna que ya tiene el config.js de las redirecciones permanentes.
+   const r=await fetch('./config.js',{cache:'no-store'});
+   if(!r.ok)throw Error('No se encontró config.js.');
+   const config=(await r.text()).replaceAll('\\/','/');
+   const match=config.match(/https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/);
+   if(!match)throw Error('config.js no contiene la URL de Apps Script.');
+   const destino=new URL(match[0]);
+   destino.searchParams.set('modo','remates');
+   destino.searchParams.set('v',v);
+   location.replace(destino.toString());
+ }catch(err){box.textContent='No se pudo abrir el catálogo. Verifica config.js de GitHub Pages. '+err.message;}
+})();
+</script></body></html>
