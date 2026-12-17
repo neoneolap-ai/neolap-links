@@ -12,24 +12,9 @@
 </head>
 <body>
   <div class="box" id="msg">Abriendo catálogo…</div>
-  <script src="config.js"></script>
-  <script>
-    (function(){
-      const cfg = window.NEO_LINKS_CONFIG || {};
-      const base = String(cfg.appUrl || '').trim();
-      const token = new URLSearchParams(location.search).get('v') || '';
-      const msg = document.getElementById('msg');
-      if (!base || base.includes('PEGA_AQUI_TU_IMPLEMENTACION')) {
-        msg.textContent = 'Falta configurar la URL del sistema en config.js.';
-        return;
-      }
-      if (!token) {
-        msg.textContent = 'Enlace de catálogo incompleto.';
-        return;
-      }
-      const destino = base + '?v=' + encodeURIComponent(token);
-      location.replace(destino);
-    })();
-  </script>
+  
+  
+<script src="config.js?v=9735"></script>
+<script>window.neoAbrir('','v','msg');</script>
 </body>
 </html>
